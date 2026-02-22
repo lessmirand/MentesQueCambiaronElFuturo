@@ -1,0 +1,322 @@
+/* --- VARIABLES --- */
+:root {
+    --navy: #051622;
+    --cyan: #00bcd4;
+    --blue-medium: #5baed4;
+    --blue-light: #a3d2e8;
+    --white: #ffffff;
+}
+
+/* --- RESET & GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR ACTUALIZADA --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(5, 22, 34, 0.98);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    height: 95px; /* Altura aumentada para el logo */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo img {
+    height: 75px; /* Logo más grande */
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--cyan);
+}
+
+/* --- MENU HAMBURGUESA --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 2100;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+    border-radius: 2px;
+}
+
+/* --- HERO --- */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(5, 22, 34, 0.75), rgba(5, 22, 34, 0.75)), 
+                url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding-top: 95px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.cta-main {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: var(--cyan);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.cta-main:hover {
+    background: var(--white);
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+
+/* --- SECCIÓN INTRODUCCIÓN --- */
+.intro-text-block {
+    padding: 80px 10%;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.intro-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.intro-badge {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--navy);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.intro-text-block h2 {
+    font-size: 2.8rem;
+    color: var(--navy);
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.intro-text-block p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.intro-divider {
+    width: 100px;
+    height: 4px;
+    background: var(--cyan);
+    margin: 40px auto 0;
+    border-radius: 2px;
+}
+
+/* --- CONTENEDORES Y TITULOS --- */
+.container {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    position: relative;
+    color: var(--navy);
+}
+
+.title::after {
+    content: '';
+    width: 60px;
+    height: 5px;
+    background: var(--cyan);
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- GRID & CARDS --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    padding: 40px 20px;
+    border-radius: 25px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.img-box {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.info-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: var(--navy);
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.img-box:hover img {
+    filter: blur(4px) brightness(0.6);
+}
+
+.img-box:hover .info-btn {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- COLORES DE FONDO --- */
+.bg-light { background: var(--blue-light); color: var(--navy); }
+.bg-medium { background: var(--blue-medium); color: white; }
+.bg-cyan { background: var(--cyan); color: white; }
+
+/* --- FOOTER --- */
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 60px;
+    text-align: center;
+}
+
+/* --- RESPONSIVO (TABLETS Y MÓVILES) --- */
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 95px;
+        flex-direction: column;
+        background: var(--navy);
+        width: 100%;
+        height: calc(100vh - 95px);
+        text-align: center;
+        transition: 0.5s;
+        padding-top: 50px;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .nav-links li a {
+        font-size: 1.2rem;
+        margin-left: 0;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .intro-text-block h2 {
+        font-size: 2rem;
+    }
+
+    .logo img {
+        height: 60px; /* Un poco más pequeño en móviles pero aún visible */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .container {
+        padding: 60px 5%;
+    }
+}
